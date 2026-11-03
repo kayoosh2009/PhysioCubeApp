@@ -4,7 +4,7 @@ use tower_http::services::{ServeDir, ServeFile};
 #[tokio::main]
 async fn main() {
     let app = Router::new()
-        .route_service("/", ServeFile::new("index.html"))
+        .route_service("/", ServeFile::new("static/index.html"))
         .nest_service("/data", ServeDir::new("data"));
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
