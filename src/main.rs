@@ -1,8 +1,11 @@
-use axum::{routing::get, Router};
+use axum::Router;
+use tower_http::services::{ServeDir, ServeFile};
 
 #[tokio::main]
 async fn main() {
-    let app = Router::new().route("/", get(|| async { "Hello, World!" }));
+    let app = Router::new()
+        .route_service("/", ServeFile::new("index.html"))
+        .nest_service("/data", ServeDir::new("data"));
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
         .await
