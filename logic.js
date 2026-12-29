@@ -1,5 +1,5 @@
 const bg = document.getElementById('cubes-bg');
-const cubeCount = 12;
+const cubeCount = 24;
 
 for (let i = 0; i < cubeCount; i++) {
     const size = Math.floor(Math.random() * 50) + 30;
@@ -36,3 +36,18 @@ for (let i = 0; i < cubeCount; i++) {
     wrapper.appendChild(cube);
     bg.appendChild(wrapper);
 }
+
+const menuToggle = document.getElementById('menu-toggle');
+const navMenu = document.getElementById('nav-menu');
+
+menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    navMenu.classList.toggle('active');
+});
+
+navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+    });
+});

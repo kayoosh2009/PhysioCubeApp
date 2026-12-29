@@ -40,17 +40,71 @@ body {
     letter-spacing: 1px;
 }
 
-.nav-links {
+.menu-container {
+    position: relative;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
     display: flex;
-    gap: 30px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px;
+}
+
+.menu-btn span {
+    display: block;
+    width: 30px;
+    height: 2.5px;
+    background-color: #080826;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-btn.active span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+}
+
+.nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 17px);
+    right: 0;
+    min-width: 180px;
+    background-color: #f8f9fa;
+    border: 2px solid #080826;
+    z-index: 10;
+}
+
+.nav-links.active {
+    display: flex;
 }
 
 .nav-links a {
     color: #080826;
     text-decoration: none;
     font-size: 18px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #080826;
 }
 
+.nav-links a:last-child {
+    border-bottom: none;
+}
+
+.nav-links a:hover {
+    background-color: rgba(8, 8, 38, 0.08);
+}
 main {
     position: relative;
     z-index: 1;
