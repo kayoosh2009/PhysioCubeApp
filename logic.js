@@ -1,5 +1,5 @@
 const bg = document.getElementById('cubes-bg');
-const cubeCount = 24;
+const cubeCount = 50;
 
 for (let i = 0; i < cubeCount; i++) {
     const size = Math.floor(Math.random() * 50) + 30;
