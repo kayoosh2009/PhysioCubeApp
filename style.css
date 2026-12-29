@@ -206,12 +206,22 @@ main {
 /* Галерея 3:4 внутри About Project */
 .gallery-scroll {
     display: flex;
+    align-items: stretch;
     gap: 20px;
     margin-top: 30px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
     padding-bottom: 16px;
+    cursor: grab;
+    user-select: none;
     -webkit-overflow-scrolling: touch;
+}
+
+.gallery-scroll.dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    scroll-behavior: auto;
 }
 
 .gallery-scroll::-webkit-scrollbar {
@@ -247,6 +257,9 @@ main {
     height: 100%;
     display: block;
     object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    -webkit-user-drag: none;
 }
 
 /* Адаптив под мобильные устройства */
