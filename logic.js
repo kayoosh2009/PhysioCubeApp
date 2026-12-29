@@ -1,1 +1,38 @@
-// Логика сайта
+const bg = document.getElementById('cubes-bg');
+const cubeCount = 12;
+
+for (let i = 0; i < cubeCount; i++) {
+    const size = Math.floor(Math.random() * 50) + 30;
+    const half = size / 2;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'cube-wrapper';
+    wrapper.style.left = `${Math.random() * 95}%`;
+    wrapper.style.animationDuration = `${Math.random() * 15 + 15}s`;
+    wrapper.style.animationDelay = `-${Math.random() * 20}s`;
+
+    const cube = document.createElement('div');
+    cube.className = 'cube';
+    cube.style.width = `${size}px`;
+    cube.style.height = `${size}px`;
+    cube.style.animationDuration = `${Math.random() * 10 + 10}s`;
+
+    const transforms = [
+        `translateZ(${half}px)`,
+        `rotateY(180deg) translateZ(${half}px)`,
+        `rotateY(90deg) translateZ(${half}px)`,
+        `rotateY(-90deg) translateZ(${half}px)`,
+        `rotateX(90deg) translateZ(${half}px)`,
+        `rotateX(-90deg) translateZ(${half}px)`
+    ];
+
+    transforms.forEach(t => {
+        const face = document.createElement('div');
+        face.className = 'face';
+        face.style.transform = t;
+        cube.appendChild(face);
+    });
+
+    wrapper.appendChild(cube);
+    bg.appendChild(wrapper);
+}

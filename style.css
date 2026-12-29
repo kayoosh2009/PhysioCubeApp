@@ -8,9 +8,15 @@ body {
     background-color: #f8f9fa;
     color: #080826;
     font-family: 'Share Tech', sans-serif;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
 }
 
 .navbar {
+    position: relative;
+    z-index: 2;
+    background-color: rgba(248, 249, 250, 0.9);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -25,7 +31,7 @@ body {
 }
 
 .nav-logo {
-    height: 40px;
+    height: 60px;
     width: auto;
 }
 
