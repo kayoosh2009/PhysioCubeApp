@@ -88,7 +88,7 @@ if (gallery) {
 // Отправка формы FAQ в Google Таблицу
 const faqForm = document.getElementById('faq-form');
 const faqStatus = document.getElementById('faq-status');
-const GOOGLE_SCRIPT_URL = 'ВСТАВЬ_СЮДА_ССЫЛКУ_APPS_SCRIPT';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxDeYgUvKrhrep7xCfrLKK30xPnlQ-9_b1fITvygzvjFMbpCOVT6l-FB-syQCUEWp0S/exec';
 
 if (faqForm) {
     faqForm.addEventListener('submit', async (e) => {
