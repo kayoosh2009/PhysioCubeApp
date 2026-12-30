@@ -108,3 +108,25 @@ if (faqForm) {
         }
     });
 }
+
+// Круглая иконка во вкладке
+const faviconLink = document.querySelector('link[rel="icon"]');
+if (faviconLink) {
+    const img = new Image();
+    img.src = faviconLink.href;
+    img.onload = () => {
+        const size = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.drawImage(img, 0, 0, size, size);
+        faviconLink.href = canvas.toDataURL('image/png');
+    };
+}

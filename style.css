@@ -425,6 +425,19 @@ main {
     min-height: 20px;
 }
 
+/* Футер */
+.site-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 60px;
+    padding: 30px 20px;
+    text-align: center;
+    background-color: rgba(248, 249, 250, 0.9);
+    border-top: 2px solid #080826;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
 /* Адаптив под мобильные устройства */
 @media (max-width: 768px) {
     .navbar {
