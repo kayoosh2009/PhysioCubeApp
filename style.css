@@ -347,6 +347,31 @@ main {
     color: #ffffff;
 }
 
+/* How It Works */
+.how-content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.how-image {
+    flex: 0 0 42%;
+    border: 2px solid #080826;
+    overflow: hidden;
+    background-color: rgba(248, 249, 250, 0.9);
+}
+
+.how-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.how-text {
+    flex: 1;
+}
+
 /* Адаптив под мобильные устройства */
 @media (max-width: 768px) {
     .navbar {
@@ -428,5 +453,14 @@ main {
 
     .timeline-content h3 {
         font-size: 17px;
+    }
+
+    .how-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .how-image {
+        width: 100%;
     }
 }
