@@ -84,3 +84,27 @@ if (gallery) {
         gallery.scrollLeft = scrollLeft - walk;
     });
 }
+
+// Отправка формы FAQ в Google Таблицу
+const faqForm = document.getElementById('faq-form');
+const faqStatus = document.getElementById('faq-status');
+const GOOGLE_SCRIPT_URL = 'ВСТАВЬ_СЮДА_ССЫЛКУ_APPS_SCRIPT';
+
+if (faqForm) {
+    faqForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        faqStatus.textContent = 'Sending...';
+
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: new FormData(faqForm)
+            });
+            faqStatus.textContent = 'Thank you! Your message has been sent.';
+            faqForm.reset();
+        } catch (err) {
+            faqStatus.textContent = 'Error. Please try again.';
+        }
+    });
+}
